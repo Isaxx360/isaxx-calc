@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISAXX CALC</title>
+
+    <style>
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .calculadora {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 20px;
+            width: 320px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+        }
+
+        #pantalla {
+            width: 100%;
+            box-sizing: border-box;
+            height: 65px;
+            background: #0f172a;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 27px;
+            text-align: right;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .botones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 60px;
+            border: none;
+            border-radius: 12px;
+            background: #334155;
+            color: white;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #475569;
+        }
+
+        .operador {
+            background: #2563eb;
+        }
+
+        .igual {
+            background: #16a34a;
+        }
+
+        .borrar {
+            background: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculadora">
+        <h1>ISAXX CALC</h1>
+
+        <input id="pantalla" value="0" readonly>
+
+        <div class="botones">
+            <button class="borrar" onclick="limpiar()">C</button>
+            <button onclick="agregar('(')">(</button>
+            <button onclick="agregar(')')">)</button>
+            <button class="operador" onclick="agregar('/')">÷</button>
+
+            <button onclick="agregar('7')">7</button>
+            <button onclick="agregar('8')">8</button>
+            <button onclick="agregar('9')">9</button>
+            <button class="operador" onclick="agregar('*')">×</button>
+
+            <button onclick="agregar('4')">4</button>
+            <button onclick="agregar('5')">5</button>
+            <button onclick="agregar('6')">6</button>
+            <button class="operador" onclick="agregar('-')">−</button>
+
+            <button onclick="agregar('1')">1</button>
+            <button onclick="agregar('2')">2</button>
+            <button onclick="agregar('3')">3</button>
+            <button class="operador" onclick="agregar('+')">+</button>
+
+            <button onclick="agregar('0')">0</button>
+            <button onclick="agregar('.')">.</button>
+            <button onclick="borrarUno()">⌫</button>
+            <button class="igual" onclick="calcular()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let expresion = "";
+
+        const pantalla = document.getElementById("pantalla");
+
+        function actualizar() {
+            pantalla.value = expresion || "0";
+        }
+
+        function agregar(valor) {
+            expresion += valor;
+            actualizar();
+        }
+
+        function limpiar() {
+            expresion = "";
+            actualizar();
+        }
+
+        function borrarUno() {
+            expresion = expresion.slice(0, -1);
+            actualizar();
+        }
+
+        function calcular() {
+            try {
+                if (!expresion || !/^[0-9+\-*/(). ]+$/.test(expresion)) {
+                    throw new Error("Operación no válida");
+                }
+
+                const resultado = Function(
+                    '"use strict"; return (' + expresion + ')'
+                )();
+
+                if (!Number.isFinite(resultado)) {
+                    throw new Error("Resultado no válido");
+                }
+
+                expresion = String(resultado);
+                actualizar();
+
+            } catch {
+                pantalla.value = "Error";
+                expresion = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
